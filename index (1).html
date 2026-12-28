@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI GAMES: juegos gratis para Android</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0ff;--card:#fff;--text:#17134a;--soft:#55528a;--main:#4b32e6;--btn:#ffcc1f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14113a;--card:#201c55;--text:#f2f1ff;--soft:#b9b6e8;--main:#3822b8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Outfit,system-ui,sans-serif}
+header{background:var(--main);color:#fff;padding:20px 16px}
+.wrap{max-width:900px;margin:auto}
+h1{font:400 clamp(2rem,9vw,3.2rem)/1 Bungee,Impact,sans-serif;margin:0 0 8px}
+header p{margin:0}
+main{padding:16px}
+input{width:100%;padding:12px 16px;border:2px solid var(--soft);border-radius:12px;background:var(--card);color:var(--text);font:inherit;margin-bottom:20px}
+#lista{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+article{background:var(--card);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.icono{width:100%;aspect-ratio:1;border-radius:12px;background:var(--main);color:#fff;font:2rem Bungee,sans-serif;display:grid;place-items:center;object-fit:cover}
+h2{margin:0;font-size:.95rem;line-height:1.2}
+article p{margin:0;color:var(--soft);flex:1;font-size:.75rem;line-height:1.3}
+.btn{background:var(--btn);color:#17134a;font-weight:700;text-align:center;text-decoration:none;padding:7px;border-radius:9px;font-size:.85rem}
+.btn.off{opacity:.5}
+footer{text-align:center;color:var(--soft);padding:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>AI GAMES</h1><p>Juegos gratis para Android. Descarga y juega.</p></div></header>
+<main class="wrap">
+<input id="buscar" type="search" placeholder="Buscar un juego" aria-label="Buscar un juego">
+<div id="lista"></div>
+</main>
+<footer>AI GAMES, tienda gratuita</footer>
+<script>
+// CATÁLOGO: copia un bloque { ... }, por cada juego nuevo.
+// apk: enlace de descarga de tu APK. icono: enlace o nombre de la imagen (opcional).
+const juegos = [
+  { nombre: "Polvo y Plomo", descripcion: "Western: la historia de Silaw Crow, «El Cuervo».", version: "1.0", icono: "polvo-y-plomo.jpg", apk: "polvo-y-plomo.apk" },
+];
+
+const lista = document.getElementById("lista");
+function crear(tag, texto, clase){
+  const e = document.createElement(tag);
+  if (texto) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+function mostrar(filtro = ""){
+  lista.replaceChildren();
+  const hallados = juegos.filter(j => j.nombre.toLowerCase().includes(filtro.toLowerCase()));
+  if (!hallados.length) lista.append(crear("p", "No hay juegos con ese nombre."));
+  for (const j of hallados){
+    const art = crear("article");
+    const ic = j.icono ? crear("img", "", "icono") : crear("div", j.nombre[0], "icono");
+    if (j.icono){ ic.src = j.icono; ic.alt = ""; }
+    const b = crear("a", j.apk ? "Descargar" : "Próximamente", j.apk ? "btn" : "btn off");
+    if (j.apk){ b.href = j.apk; b.setAttribute("download", ""); }
+    art.append(ic, crear("h2", j.nombre), crear("p", j.descripcion + " Versión " + j.version + "."), b);
+    lista.append(art);
+  }
+}
+document.getElementById("buscar").addEventListener("input", e => mostrar(e.target.value));
+mostrar();
+</script>
+</body>
+</html>
